@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA — The IT Girl Side-Quest Hub</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background sparkles & aura gradients -->
+    <div class="aura-bg">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- HEADER: Profile Card & Level Tracker -->
+        <header class="main-header glass-panel">
+            <div class="profile-meta">
+                <div class="avatar-container">
+                    <div class="avatar-glow"></div>
+                    <div class="avatar-icon">👑</div>
+                </div>
+                <div class="profile-info">
+                    <h1 class="glow-text">Kavya</h1>
+                    <p class="title-sub">Aura Level <span id="aura-level">1</span> • <span id="aura-tier">Dreamer</span></p>
+                </div>
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="profile-stats">
+                <div class="stat-badge" title="Vitality (Core Strength & Energy)">
+                    <span class="stat-icon">⚔️</span>
+                    <div class="stat-details">
+                        <span class="stat-label">Vitality</span>
+                        <span class="stat-val" id="stat-vit">0</span>
+                    </div>
+                </div>
+                <div class="stat-badge" title="Intellect (PowerShell, Cloud, SysAdmin)">
+                    <span class="stat-icon">🧠</span>
+                    <div class="stat-details">
+                        <span class="stat-label">Intellect</span>
+                        <span class="stat-val" id="stat-int">0</span>
+                    </div>
+                </div>
+                <div class="stat-badge" title="Spirit (Affirmations & Vision)">
+                    <span class="stat-icon">✨</span>
+                    <div class="stat-details">
+                        <span class="stat-label">Spirit</span>
+                        <span class="stat-val" id="stat-spi">0</span>
+                    </div>
+                </div>
+                <div class="stat-badge" title="Alchemy (Nutritious Quick Cooking)">
+                    <span class="stat-icon">🍳</span>
+                    <div class="stat-details">
+                        <span class="stat-label">Alchemy</span>
+                        <span class="stat-val" id="stat-alc">0</span>
+                    </div>
+                </div>
+                <div class="stat-badge" title="Wealth (Savings & Skill Leverage)">
+                    <span class="stat-icon">💰</span>
+                    <div class="stat-details">
+                        <span class="stat-label">Wealth</span>
+                        <span class="stat-val" id="stat-wea">0</span>
+                    </div>
+                </div>
+                <div class="stat-badge" title="Charisma (Social & Communication)">
+                    <span class="stat-icon">🤝</span>
+                    <div class="stat-details">
+                        <span class="stat-label">Charisma</span>
+                        <span class="stat-val" id="stat-cha">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Level progress bar -->
+            <div class="xp-container">
+                <div class="xp-bar-wrapper">
+                    <div class="xp-bar-fill" id="xp-fill" style="width: 0%"></div>
+                </div>
+                <div class="xp-text"><span id="current-xp">0</span> / <span id="next-level-xp">100</span> XP</div>
+            </div>
+        </header>
+
+        <!-- GRID LAYOUT -->
+        <div class="main-grid">
+            
+            <!-- LEFT PANEL: Active Shift & Side Quests -->
+            <section class="left-panel flex-col gap-4">
+                
+                <!-- Vibe/Shift Selector -->
+                <div class="glass-panel p-4">
+                    <h2 class="section-title"><i class="fa-solid fa-moon"></i> Shift & Vibe Check</h2>
+                    <p class="desc-text mb-3">No penalty for missed days. Choose how you feel right now to view relevant quests:</p>
+                    <div class="shift-selector-grid">
+                        <button class="shift-btn active" data-shift="off-day">
+                            <span class="btn-icon">🦄</span>
+                            <span class="btn-text">Off Day</span>
+                        </button>
+                        <button class="shift-btn" data-shift="day-shift">
+                            <span class="btn-icon">☀️</span>
+                            <span class="btn-text">Day Shift</span>
+                        </button>
+                        <button class="shift-btn" data-shift="night-shift">
+                            <span class="btn-icon">🌙</span>
+                            <span class="btn-text">Night Shift</span>
+                        </button>
+                        <button class="shift-btn" data-shift="lazy-doom">
+                            <span class="btn-icon">🦥</span>
+                            <span class="btn-text">Doomscroll Urge</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quest Board -->
+                <div class="glass-panel p-4 flex-grow flex-col">
+                    <h2 class="section-title"><i class="fa-solid fa-scroll"></i> Quest Guild Board</h2>
+                    
+                    <!-- Active Inventory Slots -->
+                    <div class="active-inventory mb-4">
+                        <h3 class="panel-subtitle">Active Quest Slots (Max 3)</h3>
+                        <div class="active-slots-container" id="active-slots">
+                            <!-- Injected by JS -->
+                            <div class="empty-slot">Empty Slot</div>
+                            <div class="empty-slot">Empty Slot</div>
+                            <div class="empty-slot">Empty Slot</div>
+                        </div>
+                    </div>
+
+                    <!-- Available Quests Scroll -->
+                    <div class="flex-grow flex-col">
+                        <h3 class="panel-subtitle">Quests Matching Your Vibe</h3>
+                        <div class="available-quests-scroll scrollable" id="available-quests">
+                            <!-- Injected by JS -->
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- RIGHT PANEL: Focus Tabs (Study, Brain, Meal, Spirit) -->
+            <main class="right-panel glass-panel">
+                <nav class="tab-navigation">
+                    <button class="tab-btn active" data-tab="tech"><i class="fa-solid fa-graduation-cap"></i> Tech Oracle</button>
+                    <button class="tab-btn" data-tab="brain"><i class="fa-solid fa-chess"></i> Focus & Mind Arena</button>
+                    <button class="tab-btn" data-tab="meal"><i class="fa-solid fa-utensils"></i> Meal Alchemist</button>
+                    <button class="tab-btn" data-tab="spirit"><i class="fa-solid fa-wand-magic-sparkles"></i> Oracle & Breath</button>
+                    <button class="tab-btn" data-tab="life"><i class="fa-solid fa-gem"></i> Life Upgrade Hub</button>
+                </nav>
+
+                <div class="tab-content-container">
+                    
+                    <!-- TAB 1: TECH ORACLE (Study Cards) -->
+                    <div class="tab-content active" id="tab-tech">
+                        <div class="tech-layout">
+                            <div class="tab-intro">
+                                <h2>Infrastructure & PowerShell Oracle</h2>
+                                <p>Flip through digestible study concepts extracted from your Windows Infrastructure & Systems Admin roadmap. Level up your Intellect!</p>
+                            </div>
+                            
+                            <div class="module-selector mb-4">
+                                <label for="tech-module-select">Choose Module:</label>
+                                <select id="tech-module-select">
+                                    <option value="m1">Module 1: Windows Server Core</option>
+                                    <option value="m2">Module 2: Active Directory & GPO</option>
+                                    <option value="m3" selected>Module 3: Failover Clustering (WFC)</option>
+                                    <option value="m4">Module 4: VMware & Hyper-V</option>
+                                    <option value="m5">Module 5: Networking & ITIL</option>
+                                    <option value="m6">Module 6: PowerShell Scripting</option>
+                                    <option value="m7">Module 7: Azure Administration</option>
+                                </select>
+                            </div>
+
+                            <div class="flashcard-deck">
+                                <div class="flashcard" id="main-flashcard">
+                                    <div class="card-inner">
+                                        <div class="card-front">
+                                            <div class="card-badge" id="card-front-tag">Failover Clustering</div>
+                                            <div class="card-title" id="card-front-title">What is Quorum?</div>
+                                            <p class="card-instruction">Click card to flip and read answer...</p>
+                                        </div>
+                                        <div class="card-back scrollable">
+                                            <div class="card-badge">Answer & Context</div>
+                                            <div class="card-explanation">
+                                                <h4>Concept:</h4>
+                                                <p id="card-concept">...</p>
+                                                <h4>Banking Context:</h4>
+                                                <p id="card-bank">...</p>
+                                                <h4>Interview Q&A:</h4>
+                                                <p id="card-qa">...</p>
+                                                <h4>Troubleshooting:</h4>
+                                                <p id="card-trouble">...</p>
+                                            </div>
+                                            <p class="card-instruction">Click anywhere to flip back...</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="deck-controls">
+                                    <button class="deck-btn" id="prev-card-btn"><i class="fa-solid fa-arrow-left"></i> Prev</button>
+                                    <span class="deck-progress" id="deck-counter">1 / 5</span>
+                                    <button class="deck-btn" id="next-card-btn">Next <i class="fa-solid fa-arrow-right"></i></button>
+                                </div>
+                                <button class="study-confirm-btn mt-3" id="study-complete-btn">
+                                    <i class="fa-solid fa-circle-check"></i> I studied this card (+15 Intellect XP)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: MIND ARENA (Chess Tactics Quiz & Memory Game) -->
+                    <div class="tab-content" id="tab-brain">
+                        <div class="brain-layout">
+                            <div class="tab-intro">
+                                <h2>The Mind Arena</h2>
+                                <p>Swap out the doomscroll urge! Engage your brain with quick chess-tactics trivia or memory grid games to satisfy your dopamine itch.</p>
+                            </div>
+
+                            <div class="brain-tabs mb-4">
+                                <button class="sub-tab-btn active" id="btn-chess-game">⚔️ Chess Tactics</button>
+                                <button class="sub-tab-btn" id="btn-memory-game">🧩 Aura Memory Grid</button>
+                                <button class="sub-tab-btn" id="btn-focus-timer">⏱️ Focus Timer</button>
+                            </div>
+
+                            <!-- Chess Widget -->
+                            <div class="brain-widget-box" id="chess-arena-widget">
+                                <div class="widget-intro mb-3">
+                                    <h3>Chess Tactical Puzzles</h3>
+                                    <p>Find the best move! Can you solve this puzzle and gain Intellect XP?</p>
+                                </div>
+                                <div class="chess-puzzle-container">
+                                    <div class="chess-board-wrapper">
+                                        <!-- Interactive simple Board representation -->
+                                        <div class="chess-board" id="mini-chess-board">
+                                            <!-- Dynamically generated files -->
+                                        </div>
+                                    </div>
+                                    <div class="chess-puzzle-details">
+                                        <h4 id="chess-instructions">Black to play. Find the checkmate in 1!</h4>
+                                        <p class="hint-text mb-3" id="chess-scenario">Scenario: You are in an endgame. Your Queen and Rook are pressing down.</p>
+                                        <div id="chess-feedback" class="feedback-msg"></div>
+                                        <div class="flex gap-2">
+                                            <button class="submit-action-btn" id="chess-hint-btn">💡 Show Hint</button>
+                                            <button class="submit-action-btn" id="chess-reset-btn" style="display:none;">Next Puzzle</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Memory Grid Widget -->
+                            <div class="brain-widget-box" id="memory-grid-widget" style="display:none;">
+                                <div class="widget-intro mb-3">
+                                    <h3>Aura Memory Grid</h3>
+                                    <p>Watch the pattern, then click the correct tiles. Level up your focus!</p>
+                                </div>
+                                <div class="memory-game-container">
+                                    <div class="memory-board" id="memory-board">
+                                        <!-- Injected by JS -->
+                                    </div>
+                                    <div class="memory-controls mt-3">
+                                        <button class="submit-action-btn" id="start-memory-btn">Start Game</button>
+                                        <span class="game-status-label" id="memory-score">Level: 1</span>
+                                    </div>
+                                    <div id="memory-feedback" class="feedback-msg mt-2"></div>
+                                </div>
+                            </div>
+
+                            <!-- Focus Timer (Pomodoro) Widget -->
+                            <div class="brain-widget-box" id="focus-timer-widget" style="display:none;">
+                                <div class="widget-intro mb-3">
+                                    <h3>AURA Focus Pomodoro</h3>
+                                    <p>Set a timer to block out distractions and get deep work done. Pair with synthetic offline ambient sounds!</p>
+                                </div>
+                                <div class="chess-puzzle-container" style="grid-template-columns: 1fr 1fr; align-items: start;">
+                                    <!-- Timer Panel -->
+                                    <div class="flex-col align-center text-center p-3">
+                                        <div class="timer-display-box mb-3" style="font-size: 3.5rem; font-weight: 700; color: var(--accent-pink); text-shadow: 0 0 15px rgba(251,198,219,0.3); font-family: var(--font-sans);">
+                                            <span id="pomo-minutes">25</span>:<span id="pomo-seconds">00</span>
+                                        </div>
+                                        <div class="pomo-presets flex gap-2 mb-3">
+                                            <button class="sub-tab-btn active" data-pomo="25" id="pomo-preset-25">25m Focus</button>
+                                            <button class="sub-tab-btn" data-pomo="5" id="pomo-preset-5">5m Stretch</button>
+                                            <button class="sub-tab-btn" data-pomo="15" id="pomo-preset-15">15m Tea</button>
+                                        </div>
+                                        <div class="flex gap-2 w-full justify-center">
+                                            <button class="submit-action-btn" id="pomo-start-btn"><i class="fa-solid fa-play"></i> Start</button>
+                                            <button class="submit-action-btn btn-secondary" id="pomo-pause-btn" style="display:none;"><i class="fa-solid fa-pause"></i> Pause</button>
+                                            <button class="submit-action-btn" id="pomo-reset-btn"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+                                        </div>
+                                    </div>
+                                    <!-- Sounds Control Panel -->
+                                    <div class="flex-col p-3" style="border-left: 1px solid rgba(255,255,255,0.08); min-height: 180px;">
+                                        <h4 class="panel-subtitle mb-2" style="font-size: 0.8rem; color: var(--accent-lavender);">Background Soundscape</h4>
+                                        <p class="desc-text mb-3">Relaxing sounds generated in real-time. Works fully offline.</p>
+                                        <div class="soundscape-options flex-col gap-2 mb-3">
+                                            <button class="shift-btn active text-left" id="bg-sound-mute" style="justify-content: flex-start; padding: 0.45rem 0.75rem;">
+                                                <span>🔇</span> <span>Mute Sound</span>
+                                            </button>
+                                            <button class="shift-btn text-left" id="bg-sound-rain" style="justify-content: flex-start; padding: 0.45rem 0.75rem;">
+                                                <span>🌧️</span> <span>Cozy Rain Noise</span>
+                                            </button>
+                                            <button class="shift-btn text-left" id="bg-sound-hum" style="justify-content: flex-start; padding: 0.45rem 0.75rem;">
+                                                <span>🧘</span> <span>Binaural Focus Hum</span>
+                                            </button>
+                                        </div>
+                                        <div class="volume-slider flex align-center gap-2">
+                                            <span style="font-size: 0.75rem; color: var(--text-muted);"><i class="fa-solid fa-volume-low"></i></span>
+                                            <input type="range" id="sound-volume" min="0" max="100" value="50" style="accent-color: var(--accent-pink); width: 100%; cursor: pointer;">
+                                            <span style="font-size: 0.75rem; color: var(--text-muted);"><i class="fa-solid fa-volume-high"></i></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: MEAL ALCHEMIST (PCOD/Thyroid Friendly & Quick Recipes) -->
+                    <div class="tab-content" id="tab-meal">
+                        <div class="meal-layout">
+                            <div class="tab-intro">
+                                <h2>The Meal Alchemist</h2>
+                                <p>Skip skipping meals! Pick what ingredients you have, or choose your prep time. Get quick, PCOD/Thyroid-friendly, high-protein recipes that take under 10 minutes to make.</p>
+                            </div>
+
+                            <div class="meal-generator-box glass-panel p-4 mb-4">
+                                <h3 class="panel-subtitle mb-3"><i class="fa-solid fa-wand-magic-sparkles text-gold"></i> Roll a Lazy Recipe</h3>
+                                <div class="recipe-filters">
+                                    <div class="filter-group">
+                                        <label>Prep Speed:</label>
+                                        <div class="pill-radio-group">
+                                            <button class="pill-radio active" data-speed="any">⚡ Any Speed</button>
+                                            <button class="pill-radio" data-speed="5">⏱️ 5 Mins</button>
+                                            <button class="pill-radio" data-speed="10">⏱️ 10 Mins</button>
+                                        </div>
+                                    </div>
+                                    <div class="filter-group">
+                                        <label>Diet focus:</label>
+                                        <div class="pill-radio-group">
+                                            <button class="pill-radio active" data-diet="any">🥗 All Safe</button>
+                                            <button class="pill-radio" data-diet="high-protein">🥚 High Protein</button>
+                                            <button class="pill-radio" data-diet="low-gi">🥑 Low GI (PCOD Safe)</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Pantry Inventory Text Input -->
+                                <div class="pantry-checker mt-3">
+                                    <label class="desc-text mb-2" style="display: block; color: var(--accent-pink); font-weight: 500;">What ingredients do you have today?</label>
+                                    <input type="text" id="pantry-text-input" class="pantry-input" placeholder="e.g. rice, dal, oats, spinach, banana, yogurt...">
+                                </div>
+
+                                <button class="cook-alchemy-btn mt-4" id="generate-recipe-btn">
+                                    <i class="fa-solid fa-fire-burner"></i> Brew Recipe (+10 Alchemy XP)
+                                </button>
+                            </div>
+
+                            <!-- Recipe Results -->
+                            <div class="recipe-display-card glass-panel" id="recipe-display" style="display: none;">
+                                <div class="recipe-header">
+                                    <div class="recipe-meta-tags">
+                                        <span class="recipe-badge" id="recipe-time">10 Mins</span>
+                                        <span class="recipe-badge badge-green" id="recipe-tag">PCOD/Thyroid Friendly</span>
+                                    </div>
+                                    <h3 class="recipe-title" id="recipe-title">Creamy Avocado Toast with Scrambled Eggs</h3>
+                                </div>
+                                <div class="recipe-body scrollable">
+                                    <div class="ingredients-list">
+                                        <h4>Ingredients:</h4>
+                                        <ul id="recipe-ingredients">
+                                            <li>1 slice whole grain sourdough bread</li>
+                                            <li>Half ripe avocado</li>
+                                            <li>2 pasture-raised eggs</li>
+                                            <li>A pinch of pumpkin seeds</li>
+                                        </ul>
+                                    </div>
+                                    <div class="instructions-steps">
+                                        <h4>Alchemy Steps:</h4>
+                                        <ol id="recipe-steps">
+                                            <li>Toast the sourdough bread slice.</li>
+                                            <li>Mash the avocado directly on top of the toast, seasoning with a pinch of salt.</li>
+                                            <li>Scramble the eggs in a small pan with a drop of olive oil (or microwave them in a mug for 1.5 minutes if lazy!).</li>
+                                            <li>Place scrambled eggs over the avocado, top with pumpkin seeds for thyroid-healthy zinc.</li>
+                                        </ol>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- HEALTH GUIDE CARD (Foods to Limit & Avoid) -->
+                            <div class="glass-panel p-4 mt-4">
+                                <h3 class="panel-subtitle" style="color: #fca5a5;"><i class="fa-solid fa-triangle-exclamation"></i> Foods to Limit & Avoid</h3>
+                                <p class="desc-text mb-3">To support PCOD, thyroid health, and your shift sleep cycles, try to reduce these inflammatory triggers:</p>
+                                <ul class="routine-checklist-items">
+                                    <li><span class="bullet-icon" style="color:#fca5a5;">⚠️</span> **Refined Sugars & High-GI Carbs**: Sweets, white bread, and sugary sodas spike insulin (worsens PCOD). Swap for sourdough or whole grains.</li>
+                                    <li><span class="bullet-icon" style="color:#fca5a5;">⚠️</span> **Processed Shift Snacks**: Potato chips, instant noodles, and biscuits contain cheap trans-fats that trigger inflammation.</li>
+                                    <li><span class="bullet-icon" style="color:#fca5a5;">⚠️</span> **Late Night Caffeine**: Energy drinks or coffee after midnight during night shifts spikes cortisol, disrupting daytime sleep and thyroid balance.</li>
+                                    <li><span class="bullet-icon" style="color:#fca5a5;">⚠️</span> **Raw Cruciferous / Excess Soy (Thyroid Check)**: Do not eat raw broccoli or cabbage, as they contain goitrogens (steaming them in your rice cooker first disables this!). Keep soy/tofu intake moderate.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 4: ORACLE & BREATH (Affirmations, Future Self Letter, Guided Breathing) -->
+                    <div class="tab-content" id="tab-spirit">
+                        <div class="spirit-layout">
+                            <div class="tab-intro">
+                                <h2>Manifestation Oracle & Breath Sanctuary</h2>
+                                <p>Tap into your spiritual focus. Journal your future dreams, draw cards, and synchronize your breathing to calm your nervous system and combat stress spikes.</p>
+                            </div>
+
+                            <!-- DAILY FITNESS PATH WIDGET -->
+                            <div class="fitness-box glass-panel p-4 mb-4">
+                                <h3 class="panel-subtitle"><i class="fa-solid fa-dumbbell text-pink"></i> Vitality Core Path</h3>
+                                <p class="desc-text mb-3">Daily physical fitness plan focused strictly on low-impact core strength (PCOD & Thyroid friendly). **Caution: Skipping a day rolls you back 1 step.**</p>
+                                
+                                <div class="fitness-progress-container mb-3">
+                                    <div class="step-progress-bar-wrapper">
+                                        <div class="step-progress-fill" id="fitness-progress-fill" style="width: 0%"></div>
+                                    </div>
+                                    <div class="flex justify-between mt-2">
+                                        <span class="fitness-step-label" id="fitness-step-status">Step 0 / 10: Core Novice</span>
+                                        <span class="fitness-last-completed" id="fitness-last-date">Last active: Never</span>
+                                    </div>
+                                </div>
+
+                                <div class="fitness-today-checklist">
+                                    <h4 class="panel-subtitle mb-2" style="font-size: 0.8rem; color: var(--accent-pink);">Today's Beginner Core Routine:</h4>
+                                    <ul class="routine-checklist-items">
+                                        <li><span class="bullet-icon">🌱</span> **Beginner Deadbug** (30s): Lie flat, press lower back firmly to floor, keep knees bent at 90°, and only tap alternate heels to the floor while keeping arms straight up.</li>
+                                        <li><span class="bullet-icon">🌱</span> **Beginner Bird-Dog** (30s): On all fours. Keeping core locked and hips level, raise *only* one leg at a time backwards to build stability before adding arm movements.</li>
+                                        <li><span class="bullet-icon">🌱</span> **Beginner Knee Plank** (20s): Rest on forearms and knees (not toes). Keep a straight line from shoulders to knees, pulling your belly button in. Do not sag hips.</li>
+                                    </ul>
+                                </div>
+
+                                <button class="study-confirm-btn w-full mt-3" id="complete-workout-btn">
+                                    <i class="fa-solid fa-dumbbell"></i> Complete Daily Workout (+1 Step & +20 Vitality XP)
+                                </button>
+                            </div>
+
+                            <div class="spirit-grid">
+                                <!-- Oracle Cards -->
+                                <div class="oracle-box glass-panel p-4 flex-col justify-between align-center text-center">
+                                    <h3 class="panel-subtitle"><i class="fa-solid fa-hat-wizard text-gold"></i> Daily Affirmation Deck</h3>
+                                    
+                                    <div class="oracle-card-display" id="oracle-card">
+                                        <div class="oracle-card-inner">
+                                            <div class="oracle-card-front">
+                                                <div class="oracle-card-symbol">🔮</div>
+                                                <p>Draw a daily card to align your vibration</p>
+                                            </div>
+                                            <div class="oracle-card-back">
+                                                <p id="affirmation-text" class="affirmation-quote">"I am in the process of becoming the best version of myself."</p>
+                                                <p class="affirmation-category" id="affirmation-category">Category: Self-Love</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <button class="submit-action-btn w-full" id="draw-card-btn">Draw Manifestation Card</button>
+                                </div>
+
+                                <!-- Breathing Tool -->
+                                <div class="breathing-box glass-panel p-4 flex-col justify-between align-center text-center">
+                                    <h3 class="panel-subtitle"><i class="fa-solid fa-wind text-blue"></i> Hormone-Soothe Breath</h3>
+                                    <p class="desc-text">Helps reduce cortisol (critical for thyroid/PCOD thyroid balance) and halts doomscroll anxiety.</p>
+                                    
+                                    <div class="breathing-widget">
+                                        <div class="breath-outer-ring">
+                                            <div class="breath-circle" id="breath-circle"></div>
+                                            <span class="breath-text" id="breath-status">Ready</span>
+                                        </div>
+                                        <div class="breath-timer" id="breath-timer">4s</div>
+                                    </div>
+
+                                    <div class="flex gap-2 w-full">
+                                        <button class="submit-action-btn flex-grow" id="start-breath-btn">Start Breathing</button>
+                                        <button class="submit-action-btn flex-grow btn-secondary" id="stop-breath-btn" style="display:none;">Stop</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Manifestation Board (Vision Board & Journal) -->
+                            <div class="manifest-board-section glass-panel p-4 mt-4">
+                                <h3 class="panel-subtitle mb-3"><i class="fa-solid fa-pen-nib text-gold"></i> Letter to My Future Self</h3>
+                                <p class="desc-text mb-3">Write down what you are manifesting, or write a letter to the IT Girl you are becoming. It auto-saves locally.</p>
+                                <div class="journal-wrapper">
+                                    <textarea id="future-journal" placeholder="Dear future self, I am currently working on... I manifest that I will..." class="journal-textarea scrollable"></textarea>
+                                    <div class="journal-meta mt-2 flex justify-between align-center">
+                                        <span id="journal-saved-status" class="saved-status-text">Draft saved locally.</span>
+                                        <button class="submit-action-btn" id="save-journal-btn"><i class="fa-solid fa-floppy-disk"></i> Manifest & Save (+10 Spirit XP)</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- TAB 5: LIFE UPGRADE HUB (Radar Chart & Pinned Dailies / Rotating Hobby) -->
+                    <div class="tab-content" id="tab-life">
+                        <div class="life-upgrade-layout">
+                            <div class="tab-intro">
+                                <h2>Life Upgrade Hub</h2>
+                                <p class="desc-text text-lavender">Grow into an upgraded version of yourself in all aspects of life. Balance your daily core disciplines with weekly rotating hobbies.</p>
+                            </div>
+
+                            <div class="life-grid">
+                                <!-- LEFT PANEL: Radar Chart & Pillar Slider Ratings -->
+                                <div class="glass-panel p-4 flex-col gap-4">
+                                    <h3 class="panel-subtitle"><i class="fa-solid fa-gem text-lavender"></i> 6-Pillar Life Balance</h3>
+                                    <p class="desc-text">Update your self-evaluation ratings (1-10) in each pillar. Keep them balanced to widen your aura shape!</p>
+                                    
+                                    <!-- Radar Chart SVG Container -->
+                                    <div class="radar-chart-container">
+                                        <svg id="radar-chart" viewBox="0 0 300 300" width="100%" height="260">
+                                            <!-- Generated dynamically by app.js -->
+                                        </svg>
+                                    </div>
+
+                                    <!-- Pillar Sliders -->
+                                    <div class="pillar-sliders-grid">
+                                        <div class="slider-group">
+                                            <label for="rating-intellect" class="slider-label">
+                                                <span>🧠 Intellect & Hobbies</span>
+                                                <span class="slider-val" id="rating-val-intellect">1/10</span>
+                                            </label>
+                                            <input type="range" id="rating-intellect" min="1" max="10" value="1" class="pillar-slider">
+                                        </div>
+                                        <div class="slider-group">
+                                            <label for="rating-vitality" class="slider-label">
+                                                <span>💪 Vitality (Yoga & Core)</span>
+                                                <span class="slider-val" id="rating-val-vitality">1/10</span>
+                                            </label>
+                                            <input type="range" id="rating-vitality" min="1" max="10" value="1" class="pillar-slider">
+                                        </div>
+                                        <div class="slider-group">
+                                            <label for="rating-alchemy" class="slider-label">
+                                                <span>🍳 Alchemy & Nutrition</span>
+                                                <span class="slider-val" id="rating-val-alchemy">1/10</span>
+                                            </label>
+                                            <input type="range" id="rating-alchemy" min="1" max="10" value="1" class="pillar-slider">
+                                        </div>
+                                        <div class="slider-group">
+                                            <label for="rating-spirit" class="slider-label">
+                                                <span>✨ Mindset & Spirit</span>
+                                                <span class="slider-val" id="rating-val-spirit">1/10</span>
+                                            </label>
+                                            <input type="range" id="rating-spirit" min="1" max="10" value="1" class="pillar-slider">
+                                        </div>
+                                        <div class="slider-group">
+                                            <label for="rating-wealth" class="slider-label">
+                                                <span>💰 Wealth & Autonomy</span>
+                                                <span class="slider-val" id="rating-val-wealth">1/10</span>
+                                            </label>
+                                            <input type="range" id="rating-wealth" min="1" max="10" value="1" class="pillar-slider">
+                                        </div>
+                                        <div class="slider-group">
+                                            <label for="rating-charisma" class="slider-label">
+                                                <span>🤝 Charisma & Connect</span>
+                                                <span class="slider-val" id="rating-val-charisma">1/10</span>
+                                            </label>
+                                            <input type="range" id="rating-charisma" min="1" max="10" value="1" class="pillar-slider">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- RIGHT PANEL: Core Dailies, Weekly Hobby, and Loggers -->
+                                <div class="glass-panel p-4 flex-col gap-4">
+                                    <h3 class="panel-subtitle"><i class="fa-solid fa-calendar-check text-gold"></i> Daily Action Panel</h3>
+                                    
+                                    <!-- 1. Pinned Dailies -->
+                                    <div class="sub-panel p-3">
+                                        <h4 class="sub-panel-title"><i class="fa-solid fa-shield-halved text-gold"></i> Pinned Daily Core Quests</h4>
+                                        <p class="desc-text mb-2">Non-negotiable daily progression habits:</p>
+                                        <div class="core-quest-item flex justify-between align-center p-2 mb-2 glass-item">
+                                            <div class="flex align-center gap-2">
+                                                <input type="checkbox" id="core-quest-study" class="quest-checkbox">
+                                                <label for="core-quest-study" class="quest-label">Technical Study (PowerShell / Cloud concept)</label>
+                                            </div>
+                                            <span class="badge badge-xp">+15 XP</span>
+                                        </div>
+                                        <div class="core-quest-item flex justify-between align-center p-2 glass-item">
+                                            <div class="flex align-center gap-2">
+                                                <input type="checkbox" id="core-quest-yoga" class="quest-checkbox">
+                                                <label for="core-quest-yoga" class="quest-label">Physical Exercise (PCOD Yoga / Coredeadbugs)</label>
+                                            </div>
+                                            <span class="badge badge-xp">+15 XP</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- 2. Rotating Hobby Selector -->
+                                    <div class="sub-panel p-3">
+                                        <h4 class="sub-panel-title"><i class="fa-solid fa-masks-theater text-lavender"></i> Active Weekly Hobby Focus</h4>
+                                        <div class="flex gap-2 mb-3">
+                                            <button class="hobby-select-btn flex-grow active" data-hobby="crochet">🧶 Crochet</button>
+                                            <button class="hobby-select-btn flex-grow" data-hobby="art">🎨 Art (Sketch/Paint)</button>
+                                            <button class="hobby-select-btn flex-grow" data-hobby="henna">🌿 Henna</button>
+                                        </div>
+                                        <div class="hobby-quest-container p-2 glass-item" id="hobby-quest-box">
+                                            <!-- Dynamically injected by app.js -->
+                                        </div>
+                                    </div>
+
+                                    <!-- 3. Logical Mini-Games (30 Mins) -->
+                                    <div class="sub-panel p-3">
+                                        <h4 class="sub-panel-title"><i class="fa-solid fa-puzzle-piece text-blue"></i> Mental Gym Session (30 mins)</h4>
+                                        <p class="desc-text mb-2">Practice logic puzzles & Rubik's cube solves to detox from your phone screen:</p>
+                                        <div class="flex justify-between gap-2">
+                                            <button class="submit-action-btn flex-grow btn-secondary" id="log-sudoku-btn"><i class="fa-solid fa-grid-3x3"></i> Complete Sudoku (+15 XP)</button>
+                                            <button class="submit-action-btn flex-grow btn-secondary" id="log-rubiks-btn"><i class="fa-solid fa-cubes"></i> Complete Rubik's solve (+15 XP)</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- BOTTOM ROW: Daily Motivation, Reflections, and Gratitude -->
+                            <div class="life-bottom-grid mt-4">
+                                <!-- Reflection Section -->
+                                <div class="glass-panel p-4">
+                                    <h3 class="panel-subtitle mb-2"><i class="fa-solid fa-book-open text-lavender"></i> Daily Focus & Gratitude Logs</h3>
+                                    <p class="desc-text mb-3">A safe space for you to log your focus and manage PCOD-related stress with daily gratitude (saves locally):</p>
+                                    
+                                    <div class="flex-col gap-3">
+                                        <div class="flex-col gap-1">
+                                            <label class="input-label" for="daily-focus-text">Today's Focus Intentions</label>
+                                            <input type="text" id="daily-focus-text" class="custom-input" placeholder="e.g. Drink 2L water, learn loopback processing merge mode...">
+                                        </div>
+                                        <div class="flex-col gap-1 mt-2">
+                                            <label class="input-label" for="daily-gratitude-text">Gratitude Log (Three things that bring you peace)</label>
+                                            <textarea id="daily-gratitude-text" class="custom-textarea scrollable" placeholder="1. ...&#10;2. ...&#10;3. ..."></textarea>
+                                        </div>
+                                        <button class="submit-action-btn mt-2 align-self-end" id="save-life-journal-btn"><i class="fa-solid fa-cloud-arrow-up"></i> Save Intentions (+10 XP)</button>
+                                    </div>
+                                </div>
+
+                                <!-- Daily Motivation Deck (Card Flipping) -->
+                                <div class="glass-panel p-4 flex-col justify-between align-center text-center">
+                                    <h3 class="panel-subtitle"><i class="fa-solid fa-lightbulb text-gold"></i> Daily Motivation Deck</h3>
+                                    <p class="desc-text">Draw cards for instant inspiration, micro-habits, and growth affirmations:</p>
+                                    
+                                    <div class="motivation-card-container">
+                                        <div class="motivation-card" id="motivation-card">
+                                            <div class="card-face card-front">
+                                                <div class="card-glow"></div>
+                                                <span class="card-logo">✨</span>
+                                                <h4>Click to Draw Motivation</h4>
+                                            </div>
+                                            <div class="card-face card-back" id="card-back-content">
+                                                <!-- Injected dynamically -->
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <button class="submit-action-btn w-full mt-3" id="draw-motivation-btn">Draw Motivation Card</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </main>
+
+        </div>
+
+        <!-- FOOTER -->
+        <footer class="app-footer">
+            <p>© 2026 AURA — Created for Kavya's IT Girl Journey. Double-click index.html anytime to open. • <button class="reset-progress-link" id="reset-all-progress-btn">Reset All Progress</button></p>
+        </footer>
+    </div>
+
+    <!-- Achievements Alert Overlay (Non-intrusive) -->
+    <div id="achievement-toast" class="achievement-toast">
+        <div class="toast-icon">🏆</div>
+        <div class="toast-body">
+            <h4 id="toast-title">Achievement Unlocked!</h4>
+            <p id="toast-desc">First Quest Completed.</p>
+        </div>
+    </div>
+
+    <!-- Custom particle container for completion confetti -->
+    <div id="particle-container" class="particle-container"></div>
+
+    <!-- Custom JS -->
+    <script src="app.js"></script>
+</body>
+</html>
